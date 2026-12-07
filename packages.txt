@@ -61,6 +61,17 @@ nodejs
 # Java development kit (needed by CodeIDE for Gradle Tooling API + LSP)
 openjdk-17
 
+# Android SDK build-tools binaries (multi-versions) — prebuilt static
+# aarch64 from lzhiyong/android-sdk-tools, one package per version so
+# users choose: pkg install sdk-tools-34 (or -33, -35, -36, -37).
+# Provides: aapt, aapt2, aidl, zipalign, split-select, dexdump, adb, fastboot.
+# Versioned binaries (aapt2-34...) + unsuffixed symlinks (aapt2).
+sdk-tools-34
+sdk-tools-33
+sdk-tools-35
+sdk-tools-36
+sdk-tools-37
+
 # Networking utilities
 net-tools
 inetutils
