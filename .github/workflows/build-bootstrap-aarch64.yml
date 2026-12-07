@@ -53,7 +53,10 @@ jobs:
                         # re-download every source from scratch and hit
                         # SourceForge 403s).
     runs-on: ubuntu-latest
-    timeout-minutes: 345   # ~4-6 h de build ; marge avant le kill par défaut
+    timeout-minutes: 490   # 8h10 ; le run précédent a été tué à 5h45 (345) alors
+                          # que le build était sain — libicu bloquée en configure y a
+                          # consumé 5h33. Le fix libicu 79.1 est appliqué, mais la
+                          # marge reste prudente pour un run à froid + reprise.
     steps:
       - uses: actions/checkout@v4
         with:
