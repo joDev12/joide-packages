@@ -316,6 +316,13 @@ jobs:
           mkdir -p ./gh-pages/apt/joide-main
           cp -r "$APTLY_HOME/public/"* ./gh-pages/apt/joide-main/
 
+          # .nojekyll : sans lui, GitHub Pages reconstruit le dépôt APT avec
+          # Jekyll au déploiement (pages-build-deployment) et échoue sur les
+          # symlinks / fichiers spéciaux des paquets (cf. échec du run
+          # 47689057609 : "No such file or directory ... retain-linker-array.patch").
+          # Avec .nojekyll, Pages sert les fichiers statiques tels quels.
+          touch ./gh-pages/.nojekyll
+
           # Créer index.html simple
           cat > ./gh-pages/index.html << 'EOF'
           <!DOCTYPE html>
