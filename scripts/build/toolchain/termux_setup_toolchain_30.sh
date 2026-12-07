@@ -186,8 +186,22 @@ termux_setup_toolchain_30() {
 
 	# Create a pkg-config wrapper. We use path to host pkg-config to
 	# avoid picking up a cross-compiled pkg-config later on.
+	# NOTE: résoudre pkg-config AVANT que le toolchain ne soit mis en tête
+	# du PATH — sinon `command -v pkg-config` peut retourner NOTRE propre
+	# wrapper (toolchain/bin/pkg-config) → le wrapper s'exécuterait
+	# lui-même en boucle infinie. C'est le hang exact des runs
+	# 47698211863 / 47755388968 (libicu figée sur `pkg-config --version`
+	# pendant des heures). On élimine tout risque : résolution avec un PATH
+	# réduit, vérification que le binaire n'est pas notre wrapper, et
+	# chemin absolu codé en dur dans le script généré.
 	local _HOST_PKGCONFIG
-	_HOST_PKGCONFIG=$(command -v pkg-config)
+	_HOST_PKGCONFIG=$(PATH="/usr/bin:/bin:/usr/local/bin" command -v pkg-config)
+	if [ -z "$_HOST_PKGCONFIG" ]; then
+		termux_error_exit "pkg-config hôte introuvable — le wrapper toolchain ne peut pas être généré"
+	fi
+	if [ "$_HOST_PKGCONFIG" = "$TERMUX_STANDALONE_TOOLCHAIN/bin/pkg-config" ]; then
+		termux_error_exit "pkg-config résolu vers notre propre wrapper (boucle infinie) — refus de générer"
+	fi
 	mkdir -p "$PKG_CONFIG_LIBDIR"
 	cat > $TERMUX_STANDALONE_TOOLCHAIN/bin/pkg-config <<-HERE
 		#!/bin/sh
