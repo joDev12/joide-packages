@@ -22,7 +22,6 @@ TERMUX_PKG_MAINTAINER="joDev12"
 TERMUX_PKG_VERSION=35.0.2
 TERMUX_PKG_SRCURL=https://github.com/lzhiyong/android-sdk-tools/releases/download/${TERMUX_PKG_VERSION}/android-sdk-tools-static-aarch64.zip
 TERMUX_PKG_SHA256=db1cea2c4454d5f9c5a802646b2d1cf560b4ee7badbe23e51ab8e1881bb50fc2
-TERMUX_PKG_DEPENDS=""
 TERMUX_PKG_NO_STRIP=true
 TERMUX_PKG_NO_ELF_CLEANER=true
 TERMUX_PKG_BUILD_IN_SRC=true
