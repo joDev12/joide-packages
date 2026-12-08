@@ -218,6 +218,21 @@ SHA512: 4f813c318459bd5981c42a386f70066b41a7f3c4dc839e317e8a09af86b1392a9f360677
 Description: A cat(1) clone with wings
 Homepage: https://github.com/sharkdp/bat
 
+Package: bc
+Installed-Size: 252
+Maintainer: @termux
+Architecture: aarch64
+Version: 1.08.2-1
+Depends: readline, flex
+Filename: pool/main/b/bc/bc_1.08.2-1_aarch64.deb
+Size: 76108
+MD5sum: 57553934812af5d62f3693c029b48386
+SHA1: a4a963e850509deab2873d95d63a245625ba11a9
+SHA256: f80b8a189f3ebd0eaca39780f2a5c583734752b89757ae0b9dc950a4ff1a255e
+SHA512: 4f7ea8fd33e1098140b08458dd4bc6ccb41e1ad12f0081ce3f5d2adf370ead5f63f2536072164d3d804e40c27571a6034e76823176d1a8eba2322df055e7bd73
+Description: Arbitrary precision numeric processing language
+Homepage: https://www.gnu.org/software/bc/
+
 Package: blk-utils
 Installed-Size: 932
 Maintainer: @termux
@@ -638,6 +653,21 @@ SHA512: 2d1c12ba57b967217c0b6049b0467027ffe3d495f249ed847092d93352cfa7723e64c517
 Description: Utilities to find files meeting specified criteria and perform various actions on the files which are found
 Homepage: https://www.gnu.org/software/findutils/
 
+Package: fish
+Installed-Size: 34704
+Maintainer: @termux
+Architecture: aarch64
+Version: 4.8.1
+Depends: bc, libandroid-support, libc++, mandoc, ncurses, ncurses-utils, pcre2
+Filename: pool/main/f/fish/fish_4.8.1_aarch64.deb
+Size: 7101292
+MD5sum: 52161efa890ce52bb28209b96c8c5794
+SHA1: 07c48ea10c70d757312347aa323934062c4b5221
+SHA256: 2e428c7dd8de5120e0fead42a857b8bb0a3bf21f0371ef1b530ab8ebef721cac
+SHA512: c104cbd4614c3a81568e90e615c118c9191cabe1d95230c6708298bd7d0dfa4d24ed7673d6130f6be24f5af9b0d338c816fbc8ef5159e4d50a987646a668a4a5
+Description: The user-friendly command line shell
+Homepage: https://fishshell.com/
+
 Package: flac
 Installed-Size: 328
 Maintainer: @termux
@@ -652,6 +682,38 @@ SHA256: 5dedabba3f2b27db17e4efbdaef04a82c03bd1c18c37afff7a96e69c95e5e86b
 SHA512: 8a0ddcafaeb1ce33a2918f0ff8fe46cb577b4c58fd6cd51a1d065941bf1b14dba023a41cb1f4e495a1229a5d1081c633da1ad214278ddb3380b1a2907c006c60
 Description: FLAC (Free Lossless Audio Codec) command-line tool
 Homepage: https://xiph.org/flac/
+
+Package: flex
+Installed-Size: 908
+Maintainer: @termux
+Architecture: aarch64
+Version: 2.6.4-5
+Replaces: flex-dev
+Depends: m4
+Conflicts: flex-dev
+Filename: pool/main/f/flex/flex_2.6.4-5_aarch64.deb
+Size: 201640
+MD5sum: bf0872ff116574ff5bd2445dd3899cc4
+SHA1: b122f179700ffe4a417edcdc33ba5917e8641f57
+SHA256: bef9adbfdaf3a263fc900cea9e331f24c6960671cf3941428b7ecd52c83219b4
+SHA512: f20cb10f983ad11fcd1fb7c83f716cafbb57f7a9f5137116c7e7723fdf0e60a0071313270c6d24475b4045fc39fc86a3a2dc3e7ec2bd3a13e69a537dc9b2b21d
+Description: Fast lexical analyser generator
+Homepage: https://github.com/westes/flex
+
+Package: flex-static
+Installed-Size: 36
+Maintainer: @termux
+Architecture: aarch64
+Version: 2.6.4-5
+Depends: flex (= 2.6.4-5)
+Filename: pool/main/f/flex-static/flex-static_2.6.4-5_aarch64.deb
+Size: 1912
+MD5sum: 15b3f2d5cc91fd6a2b845099ffe8c3c7
+SHA1: 5c1dbd868d0a40e68e6a2a66bd59c25199a3ba3c
+SHA256: f055d0254f6914bd8109a1398e86c4889bd0f845323b9a3eb8d77111ddcce132
+SHA512: 2d63d546cde28e693e534369c682a7a370081c987d637c05ac73f22a9ca1c230a68189b3169bb746bc77b12ca38d6e232d2a323de34ae055a0c2a8738cc108e1
+Description: Static libraries for flex
+Homepage: https://github.com/westes/flex
 
 Package: fontconfig
 Installed-Size: 888
@@ -1606,6 +1668,23 @@ SHA512: c7377b307229a331b22998b852fcdedf25a048249cca3aed48696fac4183e21bed932df8
 Description: C++ Standard Library
 Homepage: https://libcxx.llvm.org/
 
+Package: libcap
+Installed-Size: 544
+Maintainer: @termux
+Architecture: aarch64
+Version: 2.69-1
+Replaces: libcap-dev
+Depends: attr
+Breaks: libcap-dev
+Filename: pool/main/libc/libcap/libcap_2.69-1_aarch64.deb
+Size: 74492
+MD5sum: e06017ed5b57e17281befd1e02573daf
+SHA1: 10b69f804c2c1b60103f22156410d6193b5fa823
+SHA256: 16350407d60c8fee2bc9c22e3e8f3b4c6cf222a975a9d20636353b9c09a413b9
+SHA512: 0d4861a4af64cb505034d26a6773e840768a4d76e663aebaeac123d0642366d30af403215b8040f3176233ba69794351736a14a16e7b2c71d4a98bd907abb851
+Description: POSIX 1003.1e capabilities
+Homepage: https://sites.google.com/site/fullycapable/
+
 Package: libcap-ng
 Installed-Size: 312
 Maintainer: @termux
@@ -1634,6 +1713,21 @@ SHA256: a1a9c4fc092ecfb1f8ba6b1f305cf7a8edd480574a42f2956c65c7d3558a42ad
 SHA512: 9fd85d0dfb9a6dd07e838e2c942abf7c43a352a664f99feb89da0f821c3353fd4d0fd9ea35252b9cd864270ec8070ad86db4f0a3b4ba433a954908787f6ded49
 Description: Static libraries for libcap-ng
 Homepage: https://people.redhat.com/sgrubb/libcap-ng/
+
+Package: libcap-static
+Installed-Size: 88
+Maintainer: @termux
+Architecture: aarch64
+Version: 2.69-1
+Depends: libcap (= 2.69-1)
+Filename: pool/main/libc/libcap-static/libcap-static_2.69-1_aarch64.deb
+Size: 15024
+MD5sum: 217e62c4ea7904ea735b71019cbeca40
+SHA1: fefb2a64ba6d83f3f50b73e3c1ca4250a2d71dbd
+SHA256: 589233ca3be2239328d89f218a7f228901b95475861a08d01ea14a09f47eeb32
+SHA512: fb840dbabebca23dbb8b72d9dd3585560076479f1f9aae7cfc876ec7d5b12ba96da524d565c95dce05d9c944a7ab96fb3a6d649aa94805bf066ffa06e3bd4796
+Description: Static libraries for libcap
+Homepage: https://sites.google.com/site/fullycapable/
 
 Package: libcrypt
 Installed-Size: 72
@@ -4014,6 +4108,24 @@ SHA512: 7b5c5d3d88f40ec8adaf9dc65fe1d701545bc2e152f39820c6cb26fb5b761664a5556052
 Description: Tool to control the generation of non-source files from source files
 Homepage: https://www.gnu.org/software/make/
 
+Package: mandoc
+Installed-Size: 908
+Maintainer: Joshua Kahn <tom@termux.dev>
+Architecture: aarch64
+Version: 1.14.6-6
+Replaces: man
+Provides: man
+Depends: less, libandroid-glob, zlib
+Breaks: man
+Filename: pool/main/m/mandoc/mandoc_1.14.6-6_aarch64.deb
+Size: 277020
+MD5sum: f7698abdfd36811ba06942c2d4fa1906
+SHA1: 8852c3a9a6fed827ae85895909c1193d57b41201
+SHA256: 2bed055ef32d76fe455278229a476d77514c722f7b3336b7ec2f19fc1f905c6c
+SHA512: 8cfd4cb5fff50b066046bae7972dbdb9507467dba5091d82a2fd1901839ba1d84add510ab2b37c3da437d9b5315c21387fc37f6e9e388bcf1b7de1799e350b38
+Description: Man page viewer from the mandoc toolset
+Homepage: https://mdocml.bsd.lv/
+
 Package: mount-utils
 Installed-Size: 612
 Maintainer: @termux
@@ -5757,6 +5869,22 @@ SHA256: 001e93d70a908d210ea7b80411c66f0b6da997583c90a2c1d9720df83e29a30f
 SHA512: aa690ae257dc74365f5daa78f898365fd644d78cf726fe3e10cc5d68f7a6506094b4ea280f8025721000c374e6ee27383c38d5d60c6dc7d69796241756242343
 Description: Static libraries for zlib
 Homepage: https://www.zlib.net/
+
+Package: zsh
+Installed-Size: 9128
+Maintainer: Joshua Kahn <tom@termux.dev>
+Architecture: aarch64
+Version: 5.9.2
+Depends: libandroid-support, libcap, ncurses, termux-tools, pcre2
+Recommends: command-not-found, zsh-completions
+Filename: pool/main/z/zsh/zsh_5.9.2_aarch64.deb
+Size: 2014532
+MD5sum: d5d2a6ef35cff9c3978148c06fcc19e5
+SHA1: 12c5504b4773bef88446a37370c13a1aed970811
+SHA256: 64b5c67978a6758e7a5eb354b042fcdf3860e663198c3f4f28083ac72e1e519f
+SHA512: c32ca6bc0273666eff2e30a2ff1606a6757c274fa2f318297c2ef208fffc812428e4e1a87b2b6b721bb3df316c0accb20a531b00a6e592ebf29f4cf203a96288
+Description: Shell with lots of features
+Homepage: https://www.zsh.org
 
 Package: zstd
 Installed-Size: 1312
