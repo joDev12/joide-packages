@@ -74,7 +74,10 @@ termux_step_pre_configure() {
 termux_step_post_make_install() {
 	{
 		echo "# JoIDE main repository"
-		echo "deb https://joDev12.github.io/joide-packages/apt/joide-main stable main"
+		# [trusted=yes] : le dépôt est publié sans signature GPG (aptly
+		# -skip-signing). Sans cette option apt refuse le dépôt
+		# (« Release file is not valid, signed »/NO_PUBKEY).
+		echo "deb [trusted=yes] https://joDev12.github.io/joide-packages/apt/joide-main stable main"
 	} > $TERMUX_PREFIX/etc/apt/sources.list
 
 	# Create apt runtime directories.

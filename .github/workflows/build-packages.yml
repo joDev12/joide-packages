@@ -330,7 +330,7 @@ jobs:
           <body>
           <h1>JoIDE APT Repository</h1>
           <p>Add this to your sources.list:</p>
-          <pre>deb https://joDev12.github.io/joide-packages/apt/joide-main stable main</pre>
+          <pre>deb [trusted=yes] https://joDev12.github.io/joide-packages/apt/joide-main stable main</pre>
           </body></html>
           EOF
 
