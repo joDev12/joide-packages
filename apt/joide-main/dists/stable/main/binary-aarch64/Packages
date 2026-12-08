@@ -203,6 +203,21 @@ SHA512: fcce6c3f00553271bf3fd9e9dc91e8dbdf414c9109320ec67929c66bd6520fdc36f5cb9e
 Description: Programmable completion for the bash shell
 Homepage: https://github.com/scop/bash-completion
 
+Package: bat
+Installed-Size: 5352
+Maintainer: @termux
+Architecture: aarch64
+Version: 0.26.1-1
+Depends: less, libgit2
+Filename: pool/main/b/bat/bat_0.26.1-1_aarch64.deb
+Size: 2276676
+MD5sum: a598c6bf0baac043130d01ffbb2deddf
+SHA1: 66c225e8da85f4c6a2373430640f51e7c0cb4956
+SHA256: 3853f4456904f86f8e60a9c503b1407a2d75995364c2f332f187a38bf0364ed3
+SHA512: 4f813c318459bd5981c42a386f70066b41a7f3c4dc839e317e8a09af86b1392a9f3606773d8495524ceed775ed2da214e5e95aa3976f12c6a461822a90405ac9
+Description: A cat(1) clone with wings
+Homepage: https://github.com/sharkdp/bat
+
 Package: blk-utils
 Installed-Size: 932
 Maintainer: @termux
@@ -545,6 +560,20 @@ SHA256: 13cdb957d4d86ef16b315d1377f3f339bcc31fba4539dce85eb797204470ae62
 SHA512: 5472fa23d29d8203744c0d9be179493db8adae4bea1af8ce7f3cbb9e8e4cd9a09f4064ecee48ae2095af76c79ab47ae61e8fa7781a04fe84e7ee487490cac3a6
 Description: A documentation system for C++, C, Java, IDL and PHP
 Homepage: http://www.doxygen.org
+
+Package: fd
+Installed-Size: 3224
+Maintainer: @termux
+Architecture: aarch64
+Version: 10.4.2
+Filename: pool/main/f/fd/fd_10.4.2_aarch64.deb
+Size: 943884
+MD5sum: 51431a4ad3791b696b25f9ef325dd412
+SHA1: ec3ea4a982df3f45687a0d12332dae10b40fa781
+SHA256: 4a397c8c5ceeb31256ce5bbc07c49200a94e2abbb5e02eb346d7febdbf969e56
+SHA512: acad3cc1f13276fbae02da81074af0b07b092f48a052aa8d7ac9100441e933daf36e62ff37f5db05b05a49b90367a6dea3b99e62127596fe175f365af2d576d2
+Description: Simple, fast and user-friendly alternative to find
+Homepage: https://github.com/sharkdp/fd
 
 Package: fdisk
 Installed-Size: 476
@@ -1877,6 +1906,23 @@ SHA256: 92ff57ba38b4db94607a00b9d5c492793bb4eaf3b00f4679602ae4ea45c541a2
 SHA512: 7363b5ac4e98ae4a2c065bd1c31a57b65ef1cb91d3e7cd3c1eb83e94c050baed0b3097f75c18f1e24de129b0af391d04e254851f9aa2393e4d6859b0835bffe3
 Description: Static libraries for libgcrypt
 Homepage: https://www.gnu.org/software/libgcrypt/
+
+Package: libgit2
+Installed-Size: 3712
+Maintainer: @termux
+Architecture: aarch64
+Version: 1.9.6
+Replaces: libgit2-dev
+Depends: libssh2, openssl, pcre2, zlib
+Breaks: libgit2-dev
+Filename: pool/main/libg/libgit2/libgit2_1.9.6_aarch64.deb
+Size: 723096
+MD5sum: 4c63031838d5ceba64ae10d42c74f90b
+SHA1: cfe308c2fe42b4af8beb5d1f7f54bb3d2cd55a3a
+SHA256: a174729889324d8abad296dba4ab667376c17bae46db510f0f4f8449dcf4b2c2
+SHA512: cc6c5b8ef8007237c12d5fb0bd2cb1bf40fdd2912085ef3e194ac018bd3ac4c6beaf9931643ba9f0a2f334ce590d5d85ad9eea0104df37e5e9c6a508b626875e
+Description: C library implementing Git core methods
+Homepage: https://libgit2.github.com/
 
 Package: libgmp
 Installed-Size: 1240
@@ -4728,6 +4774,22 @@ SHA256: 1e33e471500e1aeefe836a75dd86f881ff7c2d0b9d7da42ed407178cd45a7629
 SHA512: 8cc285f2fbea1a928f0219b00f90d24fbd438f4a808734102dba67d5928290198e948a62099d992bb45a47c9cdcbb3ba94a1da145cbe1e6fe8be2663e1484245
 Description: Static libraries for rhash
 Homepage: https://github.com/rhash/RHash
+
+Package: ripgrep
+Installed-Size: 5060
+Maintainer: @termux
+Architecture: aarch64
+Version: 15.2.0
+Depends: pcre2
+Recommends: brotli, lz4
+Filename: pool/main/r/ripgrep/ripgrep_15.2.0_aarch64.deb
+Size: 1218016
+MD5sum: f59cd7e4674d91dc3df76ab29bc61e53
+SHA1: a3e90ff6e7d59048df242c4342bed687fc06b364
+SHA256: beda3821b3fb59e8080a98c0e2e4794f1fe25ac1fa82be58ca69790fbf376f46
+SHA512: bf8c0b60cb34bffdaa998c63c0ff4c47003b80eb0cb98937fbe3082fbcb9ccbc7abc8e0e65431df30ab08cef735183bff320fc7508661a6bbc65f293ad5ff3de
+Description: Search tool like grep and The Silver Searcher
+Homepage: https://github.com/BurntSushi/ripgrep
 
 Package: ruby
 Installed-Size: 42860
