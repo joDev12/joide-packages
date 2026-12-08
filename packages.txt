@@ -83,3 +83,11 @@ file
 which
 patch
 tree
+
+# Dev tools (search / navigation / viewing) — deps auto-resolved and
+# published with them: ripgrep→pcre2, bat→libgit2, tree-sitter already
+# pulled by neovim.
+ripgrep
+fd
+bat
+tree-sitter
