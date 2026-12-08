@@ -26,6 +26,21 @@ TERMUX_PKG_NO_STRIP=true
 TERMUX_PKG_NO_ELF_CLEANER=true
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_ON_DEVICE_BUILD_NOT_SUPPORTED=true
+# Le zip Lzhiyong n'a PAS de dossier racine (première entrée = build-tools/aapt),
+# ce qui casse termux_extract_src_archive (il fait mv du "dossier racine" vers
+# $SRCDIR et obtient un fichier → "Not a directory", cf. run 47915496782).
+# On télécharge et extrait donc nous-mêmes dans post_get_source.
+TERMUX_PKG_SKIP_SRC_EXTRACT=true
+
+termux_step_post_get_source() {
+	local URL="https://github.com/lzhiyong/android-sdk-tools/releases/download/${TERMUX_PKG_VERSION}/android-sdk-tools-static-aarch64.zip"
+	local ZIP_FILE="${TERMUX_PKG_CACHEDIR}/android-sdk-tools-static-aarch64-${TERMUX_PKG_VERSION}.zip"
+	if [ ! -f "$ZIP_FILE" ]; then
+		termux_download "$URL" "$ZIP_FILE" "$TERMUX_PKG_SHA256"
+	fi
+	unzip -q -o "$ZIP_FILE" -d "$TERMUX_PKG_SRCDIR"
+	ls "$TERMUX_PKG_SRCDIR"
+}
 
 termux_step_make_install() {
 	# Binaries are prebuilt — just install them under a versioned dir so
