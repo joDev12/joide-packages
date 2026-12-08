@@ -39,6 +39,27 @@ termux_step_post_get_source() {
 		termux_download "$URL" "$ZIP_FILE" "$TERMUX_PKG_SHA256"
 	fi
 	unzip -q -o "$ZIP_FILE" -d "$TERMUX_PKG_SRCDIR"
+
+	# Structures variables selon les releases Lzhiyong :
+	#   34.0.3+ : build-tools/ et platform-tools/ à la racine du zip
+	#   33.0.3  : tout est sous un dossier aarch64/
+	# On normalise : si build-tools/ n'est pas à la racine de SRCDIR, on
+	# remonte le contenu du dossier intermédiaire.
+	if [ ! -d "${TERMUX_PKG_SRCDIR}/build-tools" ]; then
+		local WRAP_DIR
+		WRAP_DIR=$(find "${TERMUX_PKG_SRCDIR}" -maxdepth 2 -type d -name build-tools | head -n1)
+		if [ -z "$WRAP_DIR" ]; then
+			termux_error_exit "build-tools/ introuvable dans le zip ${TERMUX_PKG_VERSION}"
+		fi
+		local WRAP_ROOT="${WRAP_DIR%/build-tools}"
+		mv "${WRAP_ROOT}/build-tools" "${TERMUX_PKG_SRCDIR}/build-tools"
+		if [ -d "${WRAP_ROOT}/platform-tools" ]; then
+			mv "${WRAP_ROOT}/platform-tools" "${TERMUX_PKG_SRCDIR}/platform-tools"
+		fi
+		# les autres binaires du dossier (protoc...) restent dans WRAP_ROOT,
+		# ignorés volontairement : seuls build-tools et platform-tools nous
+		# intéressent ici.
+	fi
 	ls "$TERMUX_PKG_SRCDIR"
 }
 
