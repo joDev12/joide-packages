@@ -224,6 +224,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y aptly gpg
 
+      - name: Import repo signing key
+        # Signe le dépôt avec la clé GPG du repo (secrets GPG_PRIVATE_KEY /
+        # GPG_PASSPHRASE). Clé sans passphrase → gpg gnère sans --pinentry.
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import || true
+          gpg --list-secret-keys --with-colons | grep -m1 fpr | cut -d: -f10
+
       - name: Download all .deb artifacts
         uses: actions/download-artifact@v4
         with:
@@ -267,7 +278,7 @@ jobs:
             "dependencyFollowRecommends": false,
             "dependencyFollowAllVariants": false,
             "dependencyFollowSource": false,
-            "gpgDisableSign": true,
+            "gpgDisableSign": false,
             "gpgDisableVerify": true,
             "downloadSourcePackages": false,
             "ppaDistributorID": "ubuntu",
@@ -299,10 +310,11 @@ jobs:
             exit 1
           fi
 
-          # Publier le repo (filesystem, pas de GPG sign pour l'instant)
+          # Publier le repo — SIGNÉ avec la clé GPG du repo (importée à
+          # l'étape "Import repo signing key"). aptly signe Release
+          # (Release.gpg + InRelease) avec la seule clé du keyring.
           aptly publish repo \
             -architectures="aarch64,all" \
-            -skip-signing \
             joide-main
 
           echo "=== Contenu de $APTLY_HOME/public/ ==="
@@ -323,14 +335,22 @@ jobs:
           # Avec .nojekyll, Pages sert les fichiers statiques tels quels.
           touch ./gh-pages/.nojekyll
 
+          # Clé publique du dépôt : importable côté client via
+          #   curl -O https://joDev12.github.io/joide-packages/joide-repo-key.asc
+          #   gpg --import joide-repo-key.asc
+          # Elle est aussi embarquée dans le bootstrap (packages/apt/build.sh
+          # → apt trusted.gpg.d), donc `apt update` marche sans action manuelle.
+          cp keys/joide-repo-key.asc ./gh-pages/joide-repo-key.asc
+
           # Créer index.html simple
           cat > ./gh-pages/index.html << 'EOF'
           <!DOCTYPE html>
           <html><head><meta charset="UTF-8"><title>JoIDE APT Repository</title></head>
           <body>
           <h1>JoIDE APT Repository</h1>
+          <p>Repository is GPG-signed. Key: <a href="joide-repo-key.asc">joide-repo-key.asc</a> (fingerprint 4A1DA5847BBC53948C65025B14033E134919AC34)</p>
           <p>Add this to your sources.list:</p>
-          <pre>deb [trusted=yes] https://joDev12.github.io/joide-packages/apt/joide-main stable main</pre>
+          <pre>deb https://joDev12.github.io/joide-packages/apt/joide-main stable main</pre>
           </body></html>
           EOF
 

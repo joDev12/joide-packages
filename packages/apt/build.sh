@@ -74,11 +74,19 @@ termux_step_pre_configure() {
 termux_step_post_make_install() {
 	{
 		echo "# JoIDE main repository"
-		# [trusted=yes] : le dépôt est publié sans signature GPG (aptly
-		# -skip-signing). Sans cette option apt refuse le dépôt
-		# (« Release file is not valid, signed »/NO_PUBKEY).
-		echo "deb [trusted=yes] https://joDev12.github.io/joide-packages/apt/joide-main stable main"
+		# Le dépôt est maintenant SIGNÉ (Release.gpg + InRelease) par la
+		# clé du repo (keys/joide-repo-key.asc, aussi publiée sur gh-pages
+		# et installée ci-dessous dans trusted.gpg.d) → plus besoin de
+		# [trusted=yes].
+		echo "deb https://joDev12.github.io/joide-packages/apt/joide-main stable main"
 	} > $TERMUX_PREFIX/etc/apt/sources.list
+
+	# Clé publique du dépôt JoIDE : installée dans le keyring de apt pour
+	# que `apt update` vérifie la signature Release dès le bootstrap.
+	# Fingerprint : 4A1DA5847BBC53948C65025B14033E134919AC34
+	mkdir -p $TERMUX_PREFIX/etc/apt/trusted.gpg.d
+	cp $TERMUX_SCRIPTDIR/keys/joide-repo-key.asc \
+		$TERMUX_PREFIX/etc/apt/trusted.gpg.d/joide-repo-key.asc
 
 	# Create apt runtime directories.
 	#

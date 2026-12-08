@@ -91,3 +91,8 @@ ripgrep
 fd
 bat
 tree-sitter
+
+# Shells (lot 2) — zsh needs libcap, fish needs flex+bc+mandoc, all
+# auto-built; everything else in their closure is already published.
+zsh
+fish
